@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jokes of the Day - Welcome</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="welcome-page">
+    <div class="container">
+        <div class="welcome-card">
+            <div class="emoji-container">
+            </div>
+            <h1 class="main-title">Jokes of the day (IT ver.)</h1>
+            <p class="subtitle">Tell us your name first...</p>
+            
+            <form id="nameForm" class="name-form">
+                <div class="input-group">
+                    <label for="userName">Your Name</label>
+                    <input 
+                        type="text" 
+                        id="userName" 
+                        name="userName" 
+                        placeholder="Enter your name here..."
+                        required
+                        minlength="2"
+                        autocomplete="off"
+                    >
+                </div>
+                <button type="submit" class="btn-submit">
+                    <span>Get My Joke!</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('nameForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const userName = document.getElementById('userName').value.trim();
+            
+            if (userName) {
+
+                sessionStorage.setItem('userName', userName);
+                
+                window.location.href = 'jokes.html';
+            }
+        });
+
+        const input = document.getElementById('userName');
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+        input.addEventListener('blur', function() {
+            if (!this.value) {
+                this.parentElement.classList.remove('focused');
+            }
+        });
+    </script>
+</body>
+</html>
